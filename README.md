@@ -16,10 +16,10 @@ Public interactive prototype for **MoneyAdvisor**, a continuous financial specia
 | **Decision Journal** | **Browser-persisted** (`localStorage`) with 3-stage lifecycle (`Approved → Done → Verified`). | Git-versioned plain-text entries committed to the local `mifo` ledger. |
 
 ## Highlights
-- **Focused Pre-Tax-Season Scenario (Jan 6, 2027):** Urgent Jan 15 Form 1040-ES 110% safe-harbor check (`TAX-01`), 2026 Form 2441 + OBBBA $7,500 DCFSA comparison with FICA (`TAX-02`), 2027 401(k) match simulator (`BEN-01`), tax-loss harvest with cross-alert Rev. Rul. 2008-5 IRA wash-sale guard (`PRT-03`), and multi-phase ETF look-through X-ray (`PRT-04`).
-- **Split Value KPIs & Sandbox Isolation:** Separates recurring value, 2026 filing one-offs, and tax deferrals; simulator sliders never leak into KPIs until approved.
-- **CPA / CFP® Brief Export:** Copy Markdown, download `.md`, or print/save PDF (includes selected 401(k) rate, lifecycle statuses, dismissal reasons, and disclaimer).
-- **International Jury Friendly:** Hover/tap acronym glossary tooltips (`401(k)`, `DCFSA`, `NIIT`, `PFIC`, `FBAR`, etc.) plus a pluggable Jurisdiction Packs roadmap highlighting US citizens living in Dubai / UAE.
+- **Conversation-First Agent Demo (4-Scene Interactive Story):** No cluttered dashboard—watch **MoneyAdvisor** wake up proactively on a `mifo` paystub/W-2 import, explain new tax rules (IRS 110% Form 1040-ES safe harbor & OBBBA $7,500 DCFSA + FICA), listen to Maya & Devon's real-life constraints, save preferences to **Household Memory**, push back on trade-offs, catch a **Rev. Rul. 2008-5 IRA wash-sale conflict** across proposals, and confirm execution 2 weeks later without repeat nagging.
+- **Interactive Branch Points & Inline Tools:** Try different household choices (6.0% buffer-first vs. 10.0% stretch 401(k); hold direct NVDA RSUs for $0 tax vs. $12k trim at 23.2% stacked tax), with inline quarantined 401(k) slider sandbox and ETF Look-Through X-Ray chart on demand.
+- **Live Agent State Rail & Brief Export:** Quietly builds **Household Memory**, **Staged Plan + `mifo` dry-run diff**, and a **CPA / CFP® Brief** (Copy `.md`, Download `.md`, Print/PDF) as the conversation unfolds.
+- **International Jury Friendly:** Hover/tap acronym glossary tooltips (`401(k)`, `DCFSA`, `ETF look-through`, `tax-loss harvest`, `NIIT`, `PFIC`, `FBAR`) plus a pluggable Jurisdiction Packs roadmap highlighting US citizens living in Dubai / UAE.
 
 ## Local Development & Tests
 
