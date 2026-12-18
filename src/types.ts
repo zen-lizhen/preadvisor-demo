@@ -2,9 +2,11 @@ export type AlertCategory = 'benefits' | 'tax' | 'portfolio';
 
 export type AlertSeverity = 'high' | 'medium';
 
-export type AlertStatus = 'pending' | 'approved' | 'dismissed';
+export type AlertLifecycleStatus = 'pending' | 'approved' | 'done' | 'verified' | 'dismissed';
 
-export type ProfessionalRole = 'CPA' | 'CFP' | 'CPA & CFP';
+export type ProfessionalRole = 'CPA' | 'CFP®' | 'CPA & CFP®';
+
+export type ValueBucket = 'recurring' | 'filing-2026' | 'deferral' | 'risk';
 
 export interface EvidenceItem {
   label: string;
@@ -19,15 +21,24 @@ export interface ImpactMetric {
   detail: string;
 }
 
+export interface AgentTraceStep {
+  step: number;
+  tool: string;
+  durationMs: number;
+  summary: string;
+  highlight?: boolean;
+}
+
 export interface AgentAlert {
   id: string;
   code: string;
   category: AlertCategory;
   severity: AlertSeverity;
+  deadlineLabel?: string;
   title: string;
   subtitle: string;
   headlineValue: string;
-  annualValueDollars: number;
+  valueBucket: ValueBucket;
   ruleTag: string;
   ledgerRef: string;
   evidence: EvidenceItem[];
@@ -37,39 +48,35 @@ export interface AgentAlert {
   professionalRole: ProfessionalRole;
   professionalNote: string;
   professionalQuestions: string[];
-  widgetType: 'match-sim' | 'tax-credit-compare' | 'tlh-swap' | 'etf-lookthrough';
+  agentTrace: AgentTraceStep[];
+  crossAlertCallout?: string;
+  widgetType:
+    | 'match-sim'
+    | 'safe-harbor'
+    | 'tax-credit-compare'
+    | 'tlh-swap'
+    | 'etf-lookthrough';
 }
 
 export interface ChecklistItem {
   id: string;
   pillar: AlertCategory;
   title: string;
-  summary: string;
+  summaryPending: string;
+  summaryApproved?: string;
+  summaryVerified?: string;
   status: 'action' | 'monitoring' | 'optimal';
   linkedAlertId?: string;
   lastChecked: string;
 }
 
-export interface HouseholdGoal {
-  id: string;
-  title: string;
-  category: AlertCategory;
-  currentValue: number;
-  targetValue: number;
-  unit: 'currency' | 'months' | 'percent-max';
-  displayCurrent: string;
-  displayTarget: string;
-  linkedAlertId?: string;
-  note: string;
-}
-
 export interface JournalEntry {
   id: string;
   timestamp: string;
-  commitHash: string;
+  recordRef: string;
   category: AlertCategory;
   title: string;
-  decision: 'Approved' | 'Dismissed' | 'Verified' | 'Reopened';
+  decision: 'Approved' | 'Marked Done' | 'Verified' | 'Dismissed' | 'Reopened';
   estimatedImpact: string;
   actor: string;
   rationale: string;
@@ -77,26 +84,19 @@ export interface JournalEntry {
   alertId?: string;
 }
 
-export interface EtfHolding {
-  ticker: string;
-  name: string;
-  account: string;
-  value: number;
-  weightPct: number;
-  category: 'Broad US' | 'Growth / Tech' | 'International' | 'Direct Equity' | 'Fixed Income';
-  color: string;
+export interface AgentRunRecord {
+  id: string;
+  date: string;
+  trigger: string;
+  summary: string;
+  deltaBadge: string;
+  tone: 'alert' | 'resolved' | 'info';
 }
 
-export interface LookthroughIssuer {
-  ticker: string;
-  company: string;
-  sector: string;
-  policyCapPct: number;
-  sources: {
-    direct: number;
-    vti: number;
-    qqq: number;
-    vgt: number;
-  };
-  rebalancedPct: number;
+export interface CannedQuestion {
+  id: string;
+  question: string;
+  toolsUsed: string[];
+  answer: string;
+  citation: string;
 }

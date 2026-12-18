@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
 import { JournalEntry } from '../types';
-import { BookOpen, CheckCircle2, GitCommitHorizontal, RotateCcw, UserCheck, XCircle } from 'lucide-react';
+import {
+  BookOpen,
+  CheckCheck,
+  CheckCircle2,
+  GitCommitHorizontal,
+  RotateCcw,
+  ShieldCheck,
+  UserCheck,
+  XCircle,
+} from 'lucide-react';
 
 interface JournalSectionProps {
   entries: JournalEntry[];
 }
 
 export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
-  const [filter, setFilter] = useState<'all' | 'Approved' | 'Dismissed' | 'Verified'>('all');
+  const [filter, setFilter] = useState<'all' | 'Approved' | 'Marked Done' | 'Verified' | 'Dismissed'>('all');
 
   const filtered =
     filter === 'all' ? entries : entries.filter((entry) => entry.decision === filter);
@@ -18,23 +27,25 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700">
             <BookOpen className="h-3.5 w-3.5" />
-            mifo Decision Journal (Audit Trail)
+            Simulated Decision Journal (Browser-Persisted)
           </div>
           <h2 className="mt-1 text-lg font-bold text-slate-900">
             Every decision is human-approved and logged
           </h2>
           <p className="mt-0.5 text-xs text-slate-500">
-            Approving or dismissing alerts above appends an immutable rationale entry here—ready for future tax seasons and professional reviews.
+            Your approvals, execution updates, and dismissals are saved in browser storage so they
+            survive reloads. In a live local mifo deployment, these entries are committed to your
+            git-tracked ledger.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {(['all', 'Approved', 'Dismissed', 'Verified'] as const).map((tab) => (
+          {(['all', 'Approved', 'Marked Done', 'Verified', 'Dismissed'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
               onClick={() => setFilter(tab)}
-              className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+              className={`min-h-[36px] rounded-lg px-3 py-1 text-xs font-semibold transition ${
                 filter === tab
                   ? 'bg-slate-900 text-white'
                   : 'border border-slate-200 bg-slate-50 text-slate-600 hover:text-slate-900'
@@ -49,7 +60,8 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
       <div className="mt-5 space-y-3">
         {filtered.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-xs text-slate-500">
-            No journal entries match this filter yet. Approve or dismiss an alert to record a new entry.
+            No journal entries match this filter yet. Approve, execute, verify, or dismiss an alert
+            to record a new entry.
           </div>
         ) : (
           filtered.map((entry) => (
@@ -59,7 +71,11 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
             >
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 shrink-0">
-                  {entry.decision === 'Approved' || entry.decision === 'Verified' ? (
+                  {entry.decision === 'Verified' ? (
+                    <ShieldCheck className="h-4.5 w-4.5 text-emerald-600" />
+                  ) : entry.decision === 'Marked Done' ? (
+                    <CheckCheck className="h-4.5 w-4.5 text-indigo-600" />
+                  ) : entry.decision === 'Approved' ? (
                     <CheckCircle2 className="h-4.5 w-4.5 text-teal-600" />
                   ) : entry.decision === 'Dismissed' ? (
                     <XCircle className="h-4.5 w-4.5 text-slate-400" />
@@ -72,11 +88,13 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-slate-900">{entry.title}</span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        entry.decision === 'Approved'
-                          ? 'bg-teal-100 text-teal-800'
-                          : entry.decision === 'Verified'
+                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                        entry.decision === 'Verified'
                           ? 'bg-emerald-100 text-emerald-800'
+                          : entry.decision === 'Marked Done'
+                          ? 'bg-indigo-100 text-indigo-800'
+                          : entry.decision === 'Approved'
+                          ? 'bg-teal-100 text-teal-800'
                           : entry.decision === 'Dismissed'
                           ? 'bg-slate-200 text-slate-700'
                           : 'bg-amber-100 text-amber-800'
@@ -85,14 +103,14 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
                       {entry.decision}
                     </span>
                     {entry.professionalFlag && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
-                        <UserCheck className="h-2.5 w-2.5" />
+                      <span className="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
+                        <UserCheck className="h-3 w-3" />
                         Confirm w/ {entry.professionalFlag}
                       </span>
                     )}
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-slate-600">{entry.rationale}</p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-3 text-[11px] text-slate-500">
+                  <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-slate-500">
                     <span>Actor: {entry.actor}</span>
                     <span>·</span>
                     <span className="font-medium text-teal-800">{entry.estimatedImpact}</span>
@@ -100,10 +118,10 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2 text-[11px] text-slate-500 sm:flex-col sm:items-end">
-                <span className="inline-flex items-center gap-1 font-mono-code rounded bg-white px-2 py-0.5 text-[10px] text-slate-600 ring-1 ring-slate-200">
+              <div className="flex shrink-0 items-center gap-2 text-xs text-slate-500 sm:flex-col sm:items-end">
+                <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 font-mono-code text-[11px] text-slate-600 ring-1 ring-slate-200">
                   <GitCommitHorizontal className="h-3 w-3 text-slate-400" />
-                  {entry.commitHash}
+                  {entry.recordRef}
                 </span>
                 <span className="tabular-nums">{entry.timestamp}</span>
               </div>
