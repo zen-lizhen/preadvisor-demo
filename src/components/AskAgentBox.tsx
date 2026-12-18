@@ -61,7 +61,7 @@ export const AskAgentBox: React.FC = () => {
           </div>
         </div>
         <p className="mt-3 text-sm leading-relaxed text-slate-100">{active.answer}</p>
-        <div className="mt-3 border-t border-slate-800 pt-2 text-xs text-slate-400">
+        <div className="mt-3 border-t border-slate-800 pt-2 text-xs text-slate-300">
           Citation: {active.citation}
         </div>
       </div>

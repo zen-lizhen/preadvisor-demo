@@ -52,115 +52,6 @@ const aapl1ab = PORTFOLIO_PHASE1AB.breakdown.find((b) => b.ticker === 'AAPL')!;
 
 export const INITIAL_ALERTS: AgentAlert[] = [
   {
-    id: 'alert-401k-match',
-    code: 'BEN-01',
-    category: 'benefits',
-    severity: 'high',
-    deadlineLabel: 'Next 2027 Paycheck (PP02)',
-    title: '401(k) Employer Match Shortfall (2027 Payroll)',
-    subtitle: `Devon is deferring 3.5% under a 6.0% per-paycheck match formula with no year-end true-up—leaving $${RECOMMENDED_401K_SIM.deltaMatch.toLocaleString()}/yr of 2027 employer compensation unclaimed starting next paycheck.`,
-    headlineValue: `+$${RECOMMENDED_401K_SIM.deltaMatch.toLocaleString()}/yr recurring`,
-    valueBucket: 'recurring',
-    ruleTag: 'Plan SPD §4.2 · IRS §402(g)',
-    ledgerRef: 'mifo:payroll/devon-2027-pp01',
-    evidence: [
-      {
-        label: 'Devon Current Election',
-        value: `3.5% ($${RECOMMENDED_401K_SIM.currentEmp.toLocaleString()}/yr)`,
-        source: 'Paystub import #2027-PP01',
-      },
-      {
-        label: 'Employer Match Formula',
-        value: `100% up to 6.0% ($${RECOMMENDED_401K_SIM.simMatch.toLocaleString()} cap)`,
-        source: 'Acme Cloud SPD (2027)',
-      },
-      {
-        label: 'True-Up Provision',
-        value: 'None (per-paycheck match)',
-        source: 'Plan Ruleset (simulated)',
-      },
-      {
-        label: 'Combined Marginal Tax Shield',
-        value: '28.4% (24% Fed + 4.4% CO)',
-        source: HOUSEHOLD_CONSTANTS.rulesVersion,
-      },
-    ],
-    impacts: [
-      {
-        dimension: 'Take-Home Pay',
-        value: `${RECOMMENDED_401K_SIM.biweeklyTakeHomeChange < 0 ? '-' : ''}$${Math.abs(
-          RECOMMENDED_401K_SIM.biweeklyTakeHomeChange
-        )} / paycheck`,
-        tone: 'caution',
-        detail: `After 28.4% pre-tax deferral (-$${Math.abs(
-          RECOMMENDED_401K_SIM.monthlyTakeHomeChange
-        )}/mo net)`,
-      },
-      {
-        dimension: 'Tax Liability',
-        value: `-$${RECOMMENDED_401K_SIM.annualTaxDeferral.toLocaleString()}/yr deferred`,
-        tone: 'positive',
-        detail: 'Pre-tax deferral lowers 2027 taxable income (taxed upon retirement withdrawal)',
-      },
-      {
-        dimension: 'Risk Profile',
-        value: 'No added market risk',
-        tone: 'neutral',
-        detail: 'Same portfolio allocation; verify employer match vesting schedule',
-      },
-      {
-        dimension: 'Future Reserves',
-        value: `+$${RECOMMENDED_401K_SIM.tenYearReserveDelta.toLocaleString()} (10 yr)`,
-        tone: 'positive',
-        detail: `7% real compounding; cash runway still reaches ${RECOMMENDED_401K_SIM.reserve12MoMonths.toFixed(
-          1
-        )} mo in 12 mo`,
-      },
-    ],
-    actionTitle:
-      "Increase Devon's 2027 401(k) deferral from 3.5% to 6.0% in HR payroll portal",
-    actionSteps: [
-      'Sign into Acme Cloud HR / Fidelity NetBenefits directly (MoneyAdvisor holds no credentials).',
-      'Update pre-tax 401(k) deferral election from 3.5% to 6.0% effective next pay cycle (PP02).',
-      'Import the next paystub into mifo so MoneyAdvisor can verify the match rose from $191.15 to $327.69.',
-    ],
-    professionalRole: 'CFP®',
-    professionalNote:
-      'Confirm employer vesting schedule, pre-tax vs. Roth 401(k) split at the 24% federal bracket, and whether reaching the 6.0-month cash reserve ~6 weeks later fits household job-stability assumptions.',
-    professionalQuestions: [
-      'At 24% federal + 4.4% CO marginal rate, should the incremental 2.5% stay 100% pre-tax or split with Roth 401(k)?',
-      'Does Devon’s remaining employer match vesting schedule change our near-term contribution priority?',
-    ],
-    agentTrace: [
-      {
-        step: 1,
-        tool: 'mifo.read_payroll("devon-2027-pp01")',
-        durationMs: 42,
-        summary: 'Parsed PP01 gross $5,461.54, employee 401(k) $191.15 (3.5%), employer match $191.15.',
-      },
-      {
-        step: 2,
-        tool: 'rules.load("plan/acme-spd-4.2")',
-        durationMs: 18,
-        summary: 'Loaded 100% match up to 6.0% cap; confirmed true_up = false (per-paycheck forfeiture).',
-      },
-      {
-        step: 3,
-        tool: 'sim.check_cash_runway(delta_monthly=-212)',
-        durationMs: 24,
-        summary: 'Verified 12-mo emergency reserve still grows from 4.5 mo → 5.8 mo (above 4.0 mo floor).',
-      },
-      {
-        step: 4,
-        tool: 'proposal.draft("BEN-01", stage_pro="CFP®")',
-        durationMs: 31,
-        summary: 'Drafted approval-gated proposal (+$3,550/yr match, +$1,008/yr tax deferral) and CFP® questions.',
-        highlight: true,
-      },
-    ],
-    widgetType: 'match-sim',
-  },
-  {
     id: 'alert-safe-harbor',
     code: 'TAX-01',
     category: 'tax',
@@ -261,6 +152,115 @@ export const INITIAL_ALERTS: AgentAlert[] = [
       },
     ],
     widgetType: 'safe-harbor',
+  },
+  {
+    id: 'alert-401k-match',
+    code: 'BEN-01',
+    category: 'benefits',
+    severity: 'high',
+    deadlineLabel: 'Next 2027 Paycheck (PP02)',
+    title: '401(k) Employer Match Shortfall (2027 Payroll)',
+    subtitle: `Devon is deferring 3.5% under a 6.0% per-paycheck match formula with no year-end true-up—leaving $${RECOMMENDED_401K_SIM.deltaMatch.toLocaleString()}/yr of 2027 employer compensation unclaimed starting next paycheck.`,
+    headlineValue: `+$${RECOMMENDED_401K_SIM.deltaMatch.toLocaleString()}/yr recurring`,
+    valueBucket: 'recurring',
+    ruleTag: 'Plan SPD §4.2 · IRS §402(g)',
+    ledgerRef: 'mifo:payroll/devon-2027-pp01',
+    evidence: [
+      {
+        label: 'Devon Current Election',
+        value: `3.5% ($${RECOMMENDED_401K_SIM.currentEmp.toLocaleString()}/yr)`,
+        source: 'Paystub import #2027-PP01',
+      },
+      {
+        label: 'Employer Match Formula',
+        value: `100% up to 6.0% ($${RECOMMENDED_401K_SIM.simMatch.toLocaleString()} cap)`,
+        source: 'Acme Cloud SPD (2027)',
+      },
+      {
+        label: 'True-Up Provision',
+        value: 'None (per-paycheck match)',
+        source: 'Plan Ruleset (simulated)',
+      },
+      {
+        label: 'Combined Marginal Tax Shield',
+        value: '28.4% (24% Fed + 4.4% CO)',
+        source: HOUSEHOLD_CONSTANTS.rulesVersion,
+      },
+    ],
+    impacts: [
+      {
+        dimension: 'Take-Home Pay',
+        value: `${RECOMMENDED_401K_SIM.biweeklyTakeHomeChange < 0 ? '-' : ''}$${Math.abs(
+          RECOMMENDED_401K_SIM.biweeklyTakeHomeChange
+        )} / paycheck`,
+        tone: 'caution',
+        detail: `After 28.4% pre-tax deferral (-$${Math.abs(
+          RECOMMENDED_401K_SIM.monthlyTakeHomeChange
+        )}/mo net)`,
+      },
+      {
+        dimension: 'Tax Liability',
+        value: `-$${RECOMMENDED_401K_SIM.annualTaxDeferral.toLocaleString()}/yr deferred`,
+        tone: 'positive',
+        detail: 'Pre-tax deferral lowers 2027 taxable income (taxed upon retirement withdrawal)',
+      },
+      {
+        dimension: 'Risk Profile',
+        value: 'No added market risk',
+        tone: 'neutral',
+        detail: 'Same portfolio allocation; verify employer match vesting schedule',
+      },
+      {
+        dimension: 'Future Reserves',
+        value: `+$${RECOMMENDED_401K_SIM.tenYearReserveDelta.toLocaleString()} (10 yr)`,
+        tone: 'positive',
+        detail: `7% real compounding; cash runway still reaches ${RECOMMENDED_401K_SIM.reserve12MoMonths.toFixed(
+          1
+        )} mo in 12 mo`,
+      },
+    ],
+    actionTitle:
+      "Increase Devon's 2027 401(k) deferral from 3.5% to 6.0% in HR payroll portal",
+    actionSteps: [
+      'Sign into Acme Cloud HR / Fidelity NetBenefits directly (MoneyAdvisor holds no credentials).',
+      'Update pre-tax 401(k) deferral election from 3.5% to 6.0% effective next pay cycle (PP02).',
+      'Import the next paystub into mifo so MoneyAdvisor can confirm the match rose from $191.15 to $327.69.',
+    ],
+    professionalRole: 'CFP®',
+    professionalNote:
+      'Confirm employer vesting schedule, pre-tax vs. Roth 401(k) split at the 24% federal bracket, and whether reaching the 6.0-month cash reserve ~6 weeks later fits household job-stability assumptions.',
+    professionalQuestions: [
+      'At 24% federal + 4.4% CO marginal rate, should the incremental 2.5% stay 100% pre-tax or split with Roth 401(k)?',
+      'Does Devon’s remaining employer match vesting schedule change our near-term contribution priority?',
+    ],
+    agentTrace: [
+      {
+        step: 1,
+        tool: 'mifo.read_payroll("devon-2027-pp01")',
+        durationMs: 42,
+        summary: 'Parsed PP01 gross $5,461.54, employee 401(k) $191.15 (3.5%), employer match $191.15.',
+      },
+      {
+        step: 2,
+        tool: 'rules.load("plan/acme-spd-4.2")',
+        durationMs: 18,
+        summary: 'Loaded 100% match up to 6.0% cap; confirmed true_up = false (per-paycheck forfeiture).',
+      },
+      {
+        step: 3,
+        tool: 'sim.check_cash_runway(delta_monthly=-212)',
+        durationMs: 24,
+        summary: 'Checked 12-mo emergency reserve still grows from 4.5 mo → 5.8 mo (above 4.0 mo floor).',
+      },
+      {
+        step: 4,
+        tool: 'proposal.draft("BEN-01", stage_pro="CFP®")',
+        durationMs: 31,
+        summary: 'Drafted approval-gated proposal (+$3,550/yr match, +$1,008/yr tax deferral) and CFP® questions.',
+        highlight: true,
+      },
+    ],
+    widgetType: 'match-sim',
   },
   {
     id: 'alert-tax-credit',
@@ -589,8 +589,8 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     pillar: 'benefits',
     title: '401(k) Employer Match Pacing',
     summaryPending: `Devon at 3.5% vs 6.0% match cap (no true-up) — $${RECOMMENDED_401K_SIM.deltaMatch.toLocaleString()}/yr 2027 gap`,
-    summaryApproved: 'Approved payroll increase queued for PP02; awaiting next paystub to verify',
-    summaryVerified: 'Verified on PP02 paystub — full 6.0% employer match captured',
+    summaryApproved: 'Approved payroll increase queued for PP02; awaiting next paystub sync',
+    summaryVerified: 'Confirmed on simulated PP02 paystub — full 6.0% employer match captured',
     status: 'action',
     linkedAlertId: 'alert-401k-match',
     lastChecked: 'Jan 6, 2027',
@@ -599,7 +599,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     id: 'chk-ben-2',
     pillar: 'benefits',
     title: '2026 HSA Contribution Deadline (Apr 15)',
-    summaryPending: `2026 family max ($${HOUSEHOLD_CONSTANTS.irsHsaFamilyLimit2026.toLocaleString()}) fully funded via payroll; verified`,
+    summaryPending: `2026 family max ($${HOUSEHOLD_CONSTANTS.irsHsaFamilyLimit2026.toLocaleString()}) funded via payroll in snapshot`,
     status: 'optimal',
     lastChecked: 'Jan 2, 2027',
   },
@@ -628,7 +628,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     title: '2026 Safe-Harbor Withholding (110% Rule)',
     summaryPending: `104.0% withheld vs 110% required (AGI > $150k) — $${SAFE_HARBOR_CALC.shortfall.toLocaleString()} Q4 gap due Jan 15`,
     summaryApproved: `Approved $${SAFE_HARBOR_CALC.shortfall.toLocaleString()} Q4 1040-ES review with CPA before Jan 15`,
-    summaryVerified: 'Verified Q4 1040-ES payment receipt logged for 2026 filing',
+    summaryVerified: 'Confirmed Q4 1040-ES payment receipt logged for 2026 filing (simulated)',
     status: 'action',
     linkedAlertId: 'alert-safe-harbor',
     lastChecked: 'Jan 6, 2027',
@@ -639,7 +639,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     title: '2026 Dependent Care Credit (Form 2441)',
     summaryPending: `$${DEPENDENT_CARE_CALC.annualChildcareSpend.toLocaleString()} eligible expenses detected — $${DEPENDENT_CARE_CALC.form2441Credit2026.toLocaleString()} credit untagged`,
     summaryApproved: '11 receipts tagged for Form 2441 in CPA packet ($1,200 credit)',
-    summaryVerified: 'Verified Oakridge Youth Care annual tax statement attached',
+    summaryVerified: 'Confirmed Oakridge Youth Care annual tax statement attached (simulated)',
     status: 'action',
     linkedAlertId: 'alert-tax-credit',
     lastChecked: 'Jan 6, 2027',
@@ -667,7 +667,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     title: 'ETF Look-Through Concentration',
     summaryPending: `NVDA ${nvdaCurrent.totalPct}% & Tech ${PORTFOLIO_CURRENT.techSectorPct}% exceed IPS limits across VTI/QQQ/VGT`,
     summaryApproved: `Phase 1 Roth IRA rotation approved (cuts NVDA → ${nvda1ab.totalPct}%); Phase 2 staged for CFP®`,
-    summaryVerified: 'Phase 1 Roth IRA rotation verified; Phase 2 multi-year plan open',
+    summaryVerified: 'Phase 1 Roth IRA rotation confirmed (simulated); Phase 2 multi-year plan open',
     status: 'action',
     linkedAlertId: 'alert-etf-concentration',
     lastChecked: 'Jan 6, 2027',
@@ -678,7 +678,7 @@ export const INITIAL_CHECKLIST: ChecklistItem[] = [
     title: 'Tax-Loss Harvest & Cross-Alert Wash Guard',
     summaryPending: `Lot #${TLH_CALC.lotId} VXUS (-$${TLH_CALC.absLoss.toLocaleString()}); IRA conflict with PRT-04 auto-resolved → IXUS`,
     summaryApproved: 'Approved VXUS → IXUS swap & 31-day cross-account wash-sale lock',
-    summaryVerified: 'Verified IXUS settlement & 31-day wash-sale window clear',
+    summaryVerified: 'Confirmed IXUS settlement & 31-day wash-sale window clear (simulated)',
     status: 'action',
     linkedAlertId: 'alert-tlh-vxus',
     lastChecked: 'Jan 6, 2027',
@@ -707,8 +707,8 @@ export const INITIAL_JOURNAL: JournalEntry[] = [
     timestamp: '2026-12-12 09:15 MT',
     recordRef: 'snap:7c41e9',
     category: 'portfolio',
-    title: 'Verified Idle Checking Sweep to Treasury MMF',
-    decision: 'Verified',
+    title: 'Logged Idle Checking Sweep to Treasury MMF',
+    decision: 'Confirmed',
     estimatedImpact: `+$${PRIOR_CASH_SWEEP_GAIN.toLocaleString()}/yr interest (state-tax exempt)`,
     actor: 'Maya Patel',
     rationale:
@@ -720,7 +720,7 @@ export const INITIAL_JOURNAL: JournalEntry[] = [
     recordRef: 'snap:5a19b2',
     category: 'tax',
     title: 'Logged 2026 Colorado 529 Contribution Deduction',
-    decision: 'Verified',
+    decision: 'Confirmed',
     estimatedImpact: `-$${CO_529_TAX_SAVINGS} CO state tax`,
     actor: 'Devon Patel',
     rationale:
@@ -753,8 +753,8 @@ export const AGENT_RUN_HISTORY: AgentRunRecord[] = [
     date: 'Dec 12, 2026',
     trigger: 'Statement Import Verification',
     summary:
-      'Verified $42,000 checking-to-Treasury MMF settlement (+$1,743/yr yield delta) and closed idle-cash alert in journal.',
-    deltaBadge: '1 action verified & closed',
+      'Confirmed $42,000 checking-to-Treasury MMF settlement (+$1,743/yr yield delta) and closed idle-cash alert in simulated journal.',
+    deltaBadge: '1 action confirmed & closed',
     tone: 'resolved',
   },
 ];

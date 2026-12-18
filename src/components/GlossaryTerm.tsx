@@ -7,6 +7,10 @@ export const GLOSSARY: Record<string, string> = {
   DCFSA: 'Dependent Care Flexible Spending Account — pre-tax payroll account for eligible childcare (limit raised to $7,500 under OBBBA).',
   IPS: 'Investment Policy Statement — household risk rules such as single-stock and sector caps.',
   TLH: 'Tax-Loss Harvesting — selling an investment at a loss to offset taxable gains or up to $3,000 of ordinary income while staying invested.',
+  'tax-loss harvest':
+    'Selling an investment at a loss to offset taxable gains or up to $3,000 of ordinary income, then buying a non-substantially-identical replacement to stay invested.',
+  'ETF look-through':
+    'Expanding index funds and ETFs into their underlying individual stocks and sectors to reveal hidden overlap across accounts.',
   SpecID: 'Specific Identification — selecting an exact share lot to sell so you control which cost basis is realized.',
   DRIP: 'Dividend Reinvestment Plan — automatic reinvestment of dividends into shares, which can accidentally trigger a 30-day wash sale.',
   RSU: 'Restricted Stock Unit — employer stock compensation that vests over time and often creates single-stock concentration.',

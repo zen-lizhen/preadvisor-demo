@@ -76,7 +76,7 @@ export interface JournalEntry {
   recordRef: string;
   category: AlertCategory;
   title: string;
-  decision: 'Approved' | 'Marked Done' | 'Verified' | 'Dismissed' | 'Reopened';
+  decision: 'Approved' | 'Marked Done' | 'Confirmed' | 'Dismissed' | 'Reopened';
   estimatedImpact: string;
   actor: string;
   rationale: string;

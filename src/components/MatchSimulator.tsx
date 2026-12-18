@@ -1,11 +1,13 @@
 import React from 'react';
 import { HOUSEHOLD_CONSTANTS, simulateDevon401k } from '../lib/financialModel';
 import { GlossaryTerm } from './GlossaryTerm';
-import { AlertTriangle, CheckCircle2, Info, Sparkles, TrendingUp } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Info, RotateCcw, Sparkles, TrendingUp } from 'lucide-react';
 
 interface MatchSimulatorProps {
   ratePct: number;
+  appliedRatePct: number | null;
   onRateChange: (rate: number) => void;
+  onResetPreview: () => void;
   isApproved: boolean;
 }
 
@@ -25,12 +27,16 @@ const fmtMoney = (n: number, showSign = false) => {
 
 export const MatchSimulator: React.FC<MatchSimulatorProps> = ({
   ratePct,
+  appliedRatePct,
   onRateChange,
+  onResetPreview,
   isApproved,
 }) => {
   const sim = simulateDevon401k(ratePct);
   const fullMatchReached = ratePct >= HOUSEHOLD_CONSTANTS.devonMatchCapPct;
   const cashRunwayTight = sim.reserve12MoMonths < 5.2;
+  const isDirtyPreview =
+    !isApproved || (appliedRatePct !== null && Math.abs(ratePct - appliedRatePct) > 0.01);
 
   const maxAnnualBar = 35000;
   const currentTotalRet = sim.currentEmp + sim.currentMatch;
@@ -46,11 +52,21 @@ export const MatchSimulator: React.FC<MatchSimulatorProps> = ({
           <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-teal-700">
             <Sparkles className="h-3.5 w-3.5" />
             Interactive Take-Home vs. Reserve Simulator
-            {!isApproved && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-medium normal-case tracking-normal text-slate-600 ring-1 ring-slate-200">
-                <Info className="h-3 w-3 text-slate-400" />
-                Sandbox preview (doesn’t alter KPIs until approved)
+            {isDirtyPreview && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold normal-case tracking-normal text-amber-900 ring-1 ring-amber-300">
+                <Info className="h-3.5 w-3.5 text-amber-700" />
+                Preview only — not applied
               </span>
+            )}
+            {Math.abs(ratePct - (appliedRatePct ?? 6.0)) > 0.01 && (
+              <button
+                type="button"
+                onClick={onResetPreview}
+                className="inline-flex min-h-[30px] items-center gap-1 rounded-md border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold normal-case tracking-normal text-slate-700 hover:bg-slate-100"
+              >
+                <RotateCcw className="h-3 w-3" />
+                Reset preview
+              </button>
             )}
           </div>
           <p className="mt-1 text-xs sm:text-sm text-slate-600">

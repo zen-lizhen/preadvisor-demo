@@ -65,7 +65,7 @@ const DEPLOY_MODES: Record<
 const ARTIFACT_SNIPPETS: Record<ArtifactTab, { filename: string; content: string }> = {
   ledger: {
     filename: 'mifo/journal/2027-01-06-proposed.diff',
-    content: `# mifo open-source ledger (read-only agent dry-run)
+    content: `# mifo local-first ledger (open-source release planned · read-only dry-run)
 # Status: PENDING_USER_APPROVAL | Bank Credentials: NONE
 
 + 2027-01-06 * "2026 Safe-Harbor Q4 Payment Proposal (TAX-01)"
@@ -146,8 +146,8 @@ export const ArchitecturePanel: React.FC = () => {
               className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-800 hover:border-teal-300 hover:bg-teal-50/50"
             >
               <GitBranch className="h-3.5 w-3.5 text-teal-700" />
-              GitHub Repo
-              <ExternalLink className="h-3 w-3 text-slate-400" />
+              GitHub Repo (Demo)
+              <ExternalLink className="h-3 w-3 text-slate-600" />
             </a>
             <a
               href={REPO_URLS.license}
@@ -157,7 +157,7 @@ export const ArchitecturePanel: React.FC = () => {
             >
               <Lock className="h-3.5 w-3.5 text-teal-700" />
               MIT License
-              <ExternalLink className="h-3 w-3 text-slate-400" />
+              <ExternalLink className="h-3 w-3 text-slate-600" />
             </a>
             <a
               href={REPO_URLS.tests}
@@ -166,8 +166,8 @@ export const ArchitecturePanel: React.FC = () => {
               className="min-h-[38px] inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-800 hover:border-teal-300 hover:bg-teal-50/50"
             >
               <KeyRound className="h-3.5 w-3.5 text-teal-700" />
-              Verified Math Tests
-              <ExternalLink className="h-3 w-3 text-slate-400" />
+              Math Unit Tests
+              <ExternalLink className="h-3 w-3 text-slate-600" />
             </a>
           </div>
         </div>
@@ -182,11 +182,11 @@ export const ArchitecturePanel: React.FC = () => {
               Layer 1 · Data
             </div>
             <h3 className="mt-0.5 text-sm font-bold text-slate-900">
-              Open-Source Ledger (mifo)
+              Local-First Ledger (mifo)
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Local-first, plain-text double-entry ledger capturing paystubs, tax lots, and cashflows.
-              Live-used privately since Oct 2026; public release planned alongside championship finals.
+              Plain-text double-entry ledger capturing paystubs, tax lots, and cashflows. Live-used
+              privately since Oct 2026; public open-source release planned alongside the finals.
             </p>
           </div>
 
@@ -214,13 +214,22 @@ export const ArchitecturePanel: React.FC = () => {
               Layer 3 · Context Engineering
             </div>
             <h3 className="mt-0.5 text-sm font-bold text-slate-900">
-              Open Specialist Skills
+              Modular Specialist Skills
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-              Modular skills (<code className="font-mono-code text-[11px]">match-optimizer</code>,{' '}
+              Context-engineered skills (<code className="font-mono-code text-[11px]">match-optimizer</code>,{' '}
               <code className="font-mono-code text-[11px]">tlh-washsale-guard</code>,{' '}
               <code className="font-mono-code text-[11px]">etf-lookthrough-xray</code>) enforcing
-              cross-alert checks and professional briefs.
+              cross-alert checks and professional briefs. Demo source is MIT-licensed on{' '}
+              <a
+                href={REPO_URLS.github}
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-teal-800 underline"
+              >
+                GitHub
+              </a>
+              .
             </p>
           </div>
 

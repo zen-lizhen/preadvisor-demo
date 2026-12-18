@@ -17,7 +17,7 @@ const STATUS_LABELS: Record<AlertLifecycleStatus, string> = {
   pending: 'Pending User Review',
   approved: 'User Approved (Queued)',
   done: 'Executed (Awaiting Sync)',
-  verified: 'Verified in Ledger',
+  verified: 'Confirmed (Simulated Sync)',
   dismissed: 'Dismissed by User',
 };
 
@@ -147,7 +147,7 @@ export const ProfessionalBriefModal: React.FC<ProfessionalBriefModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900"
             aria-label="Close brief"
           >
             <X className="h-5 w-5" />

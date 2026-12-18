@@ -93,30 +93,30 @@ function makeRecordRef(): string {
 const TOUR_STEPS = [
   {
     step: 1,
-    title: 'Inspect the Agent Trace & 401(k) Simulator',
+    title: 'Urgent Deadline: Jan 15 Safe-Harbor Gap (110% Rule)',
     detail:
-      'See the tool calls MoneyAdvisor ran on Devon’s PP01 paystub, then slide the 401(k) rate to test take-home vs. cash reserve trade-offs.',
-    targetAlert: 'alert-401k-match',
-  },
-  {
-    step: 2,
-    title: 'Check the Urgent Jan 15 Safe-Harbor Gap (110% Rule)',
-    detail:
-      'Because 2025 AGI exceeded $150k, 104% withholding falls $3,480 short of the IRS 110% safe harbor.',
+      'See the tool trace catching a $3,480 IRS Form 1040-ES safe-harbor gap when prior-year AGI exceeds $150k.',
     targetAlert: 'alert-safe-harbor',
   },
   {
-    step: 3,
-    title: 'See Cross-Alert Wash-Sale Reasoning (PRT-03 ↔ PRT-04)',
+    step: 2,
+    title: 'Simulate 401(k) Match vs. Cash Reserve (Preview Quarantined)',
     detail:
-      'Watch how the agent catches a Rev. Rul. 2008-5 IRA wash-sale conflict between two proposals and substitutes IXUS automatically.',
+      'Slide Devon’s 401(k) rate to test take-home vs. reserve trade-offs. KPIs and goals stay unchanged until you click Approve.',
+    targetAlert: 'alert-401k-match',
+  },
+  {
+    step: 3,
+    title: 'Cross-Alert Tax-Loss Harvest & ETF Look-Through',
+    detail:
+      'Inspect how the agent catches a Rev. Rul. 2008-5 IRA wash-sale conflict between PRT-03 and PRT-04 and swaps in IXUS automatically.',
     targetAlert: 'alert-tlh-vxus',
   },
   {
     step: 4,
     title: 'Export the CPA / CFP® Preparation Brief',
     detail:
-      'Open the brief to copy, download Markdown, or print/save PDF with your selected rate, approvals, and dismissal reasons.',
+      'Copy, download Markdown, or print/PDF the brief with your selected 401(k) rate, approvals, and dismissal reasons.',
     targetAlert: 'brief',
   },
 ];
@@ -140,10 +140,10 @@ export function App() {
   );
   const [journal, setJournal] = useState<JournalEntry[]>(saved?.journal ?? INITIAL_JOURNAL);
 
-  // Only expand the first alert by default to keep desktop & mobile concise (§5)
+  // Expand the #1 deadline-ordered alert by default so disclaimer & action are visible immediately
   const [expandedAlerts, setExpandedAlerts] = useState<Record<string, boolean>>({
-    'alert-401k-match': true,
-    'alert-safe-harbor': false,
+    'alert-safe-harbor': true,
+    'alert-401k-match': false,
     'alert-tax-credit': false,
     'alert-tlh-vxus': false,
     'alert-etf-concentration': false,
@@ -315,10 +315,10 @@ export function App() {
         recordRef: makeRecordRef(),
         category: alert.category,
         title: `${alert.code}: ${alert.title}`,
-        decision: 'Verified',
+        decision: 'Confirmed',
         estimatedImpact: alert.headlineValue,
         actor: 'MoneyAdvisor (Simulated Sync)',
-        rationale: 'Next paystub / statement import confirmed execution; value now counted as captured.',
+        rationale: 'Next paystub / statement import confirmed execution (simulated); value counted in demo goals.',
         alertId,
       },
       ...prev,
@@ -360,8 +360,8 @@ export function App() {
     setAlertFilter('all');
     setTourStep(null);
     setExpandedAlerts({
-      'alert-401k-match': true,
-      'alert-safe-harbor': false,
+      'alert-safe-harbor': true,
+      'alert-401k-match': false,
       'alert-tax-credit': false,
       'alert-tlh-vxus': false,
       'alert-etf-concentration': false,
@@ -406,6 +406,16 @@ export function App() {
     alertFilter === 'all'
       ? INITIAL_ALERTS
       : INITIAL_ALERTS.filter((a) => a.category === alertFilter);
+
+  // Active expanded pending alert for mobile sticky Approve/Dismiss bar
+  const stickyMobileAlert = useMemo(() => {
+    if (activeTab !== 'dashboard') return null;
+    return (
+      visibleAlerts.find(
+        (a) => expandedAlerts[a.id] && alertStatuses[a.id] === 'pending'
+      ) ?? null
+    );
+  }, [activeTab, visibleAlerts, expandedAlerts, alertStatuses]);
 
   const pillars: { key: AlertCategory; title: string; accent: string }[] = [
     { key: 'benefits', title: 'Benefits & Payroll', accent: 'text-teal-700' },
@@ -562,7 +572,11 @@ export function App() {
       )}
 
       {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+      <main
+        className={`mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 ${
+          stickyMobileAlert ? 'pb-28 md:pb-8' : ''
+        }`}
+      >
         {activeTab === 'dashboard' && (
           <div className="space-y-7">
             {/* Hero + Scope + Deadlines + Above-the-Fold Privacy/Open Strip (§4, §5) */}
@@ -582,24 +596,32 @@ export function App() {
                   <h1 className="mt-3 font-serif-editorial text-2xl font-semibold leading-tight text-slate-900 sm:text-3xl">
                     Households lose money quietly between advisor meetings.
                   </h1>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    <strong>MoneyAdvisor</strong> continuously checks your tax, portfolio, and
-                    benefits setup—surfacing evidence-backed actions, catching cross-account
-                    conflicts, and preparing concise items to confirm with your{' '}
-                    <GlossaryTerm term="CPA" /> or <GlossaryTerm term="CFP®" /> professional.{' '}
-                    <strong>You approve every change.</strong>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-700">
+                    <strong>MoneyAdvisor</strong> is a financial specialist agent that continuously
+                    checks your tax, portfolio, and benefits setup—<GlossaryTerm term="401(k)" />{' '}
+                    match pacing, <GlossaryTerm term="DCFSA" /> elections,{' '}
+                    <GlossaryTerm term="tax-loss harvest" /> wash-sale guards, and{' '}
+                    <GlossaryTerm term="ETF look-through" /> overlap—and prepares concise items to
+                    confirm with your <GlossaryTerm term="CPA" /> or{' '}
+                    <GlossaryTerm term="CFP®" /> professional. <strong>You approve every change.</strong>
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600">
+                    <strong>v1 Scope:</strong> US households (Federal + Colorado).{' '}
+                    <strong>Roadmap beyond v1:</strong> pluggable rule packs for US expats in
+                    Dubai/UAE (<GlossaryTerm term="FBAR" />, <GlossaryTerm term="PFIC" />,
+                    gratuity/DEWS), UK, and GCC.
                   </p>
 
                   {/* Household metadata line with acronym glosses */}
-                  <p className="mt-3 text-xs leading-relaxed text-slate-500">
-                    Simulated Household: <strong className="text-slate-800">{HOUSEHOLD_PROFILE.names}</strong>{' '}
+                  <p className="mt-2.5 text-xs leading-relaxed text-slate-600">
+                    Simulated Household: <strong className="text-slate-900">{HOUSEHOLD_PROFILE.names}</strong>{' '}
                     (<GlossaryTerm term="MFJ" />, {HOUSEHOLD_PROFILE.location}) · Combined W-2{' '}
-                    <strong className="tabular-nums text-slate-800">
+                    <strong className="tabular-nums text-slate-900">
                       ${HOUSEHOLD_PROFILE.combinedIncome.toLocaleString()}
                     </strong>{' '}
-                    · Marginal Shield <strong className="tabular-nums text-slate-800">28.4%</strong>{' '}
+                    · Marginal Shield <strong className="tabular-nums text-slate-900">28.4%</strong>{' '}
                     (24% Fed + 4.4% CO) · Portfolio{' '}
-                    <strong className="tabular-nums text-slate-800">
+                    <strong className="tabular-nums text-slate-900">
                       ${HOUSEHOLD_PROFILE.totalPortfolioValue.toLocaleString()}
                     </strong>
                   </p>
@@ -613,7 +635,7 @@ export function App() {
                     className="min-h-[44px] inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-teal-800"
                   >
                     <Compass className="h-4 w-4" />
-                    Take 2-Minute Guided Tour
+                    Start 60-Second Guided Path
                   </button>
                   <button
                     type="button"
@@ -655,20 +677,20 @@ export function App() {
                 </button>
               </div>
 
-              {/* Above-the-Fold Data Protection & Open Architecture Strip with real links (§0, §4, §5) */}
+              {/* Above-the-Fold Data Protection & Architecture Strip with 1-click repo + license links */}
               <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 text-xs">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-slate-700">
+                <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-slate-700">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-slate-900">
                     <Lock className="h-3.5 w-3.5 text-teal-700" />
-                    Zero Bank Credentials
+                    Local-first mifo ledger (open release planned)
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <KeyRound className="h-3.5 w-3.5 text-teal-700" />
-                    Isolated Private Deploy or BYO Agent
+                    Auditable rules &amp; modular context skills
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-teal-700" />
-                    Approval-Gated Writes Only
+                    Private deploy or hosted · Any model API · Zero bank logins
                   </span>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 font-semibold">
@@ -679,14 +701,14 @@ export function App() {
                     className="inline-flex items-center gap-1 text-teal-800 hover:underline"
                   >
                     <GitBranch className="h-3.5 w-3.5" />
-                    GitHub Source
+                    Demo Repo
                     <ExternalLink className="h-3 w-3" />
                   </a>
                   <a
                     href={REPO_URLS.license}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-slate-700 hover:text-teal-800 hover:underline"
+                    className="inline-flex items-center gap-1 text-slate-800 hover:text-teal-800 hover:underline"
                   >
                     MIT License
                     <ExternalLink className="h-3 w-3" />
@@ -695,7 +717,7 @@ export function App() {
                     href={REPO_URLS.tests}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-slate-700 hover:text-teal-800 hover:underline"
+                    className="inline-flex items-center gap-1 text-slate-800 hover:text-teal-800 hover:underline"
                   >
                     Unit Tests
                     <ExternalLink className="h-3 w-3" />
@@ -754,13 +776,13 @@ export function App() {
 
                 <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
                   <div className="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                    Approval → Verification
+                    Approval → Confirmation
                   </div>
                   <div className="mt-1 tabular-nums text-2xl font-bold text-slate-900">
                     {verifiedCount}
-                    <span className="text-xs font-medium text-slate-500">
+                    <span className="text-xs font-medium text-slate-600">
                       {' '}
-                      verified / {INITIAL_ALERTS.length} alerts
+                      confirmed / {INITIAL_ALERTS.length} alerts
                     </span>
                   </div>
                   <div className="mt-1 text-xs text-slate-600 tabular-nums">
@@ -813,10 +835,10 @@ export function App() {
               <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5">
                 <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-700">
                   <Target className="h-4 w-4 text-teal-700" />
-                  Household Goals (Updates Only When Verified)
+                  Household Goals (Updates Only When Confirmed)
                 </h2>
-                <span className="text-xs text-slate-500">
-                  Approve → Mark Done → Simulate Statement Sync to verify progress
+                <span className="text-xs text-slate-600">
+                  Approve → Mark Done → Simulate Statement Sync to confirm progress
                 </span>
               </div>
 
@@ -839,9 +861,9 @@ export function App() {
                       style={{ width: `${retirementPct}%` }}
                     />
                   </div>
-                  <p className="mt-2 text-xs text-slate-500">
+                  <p className="mt-2 text-xs text-slate-600">
                     {ben01Status === 'verified'
-                      ? 'Verified on PP02 paystub — full match captured'
+                      ? 'Confirmed on simulated PP02 paystub — full match captured'
                       : ben01Status === 'approved' || ben01Status === 'done'
                       ? `Queued (${(approvedDevonRatePct ?? 6).toFixed(1)}%) — awaiting paystub sync`
                       : `Missing $${RECOMMENDED_401K_SIM.deltaMatch.toLocaleString()}/yr match (BEN-01)`}
@@ -952,7 +974,7 @@ export function App() {
                         <h3 className={`text-xs font-bold uppercase tracking-wider ${pillar.accent}`}>
                           {pillar.title}
                         </h3>
-                        <span className="text-xs text-slate-400">{items.length} checks</span>
+                        <span className="text-xs text-slate-600">{items.length} checks</span>
                       </div>
 
                       <ul className="mt-3 space-y-2.5">
@@ -1013,7 +1035,7 @@ export function App() {
                                   )}
                                   {effectiveStatus === 'verified' && (
                                     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                                      <ShieldCheck className="h-3 w-3" /> Verified
+                                      <ShieldCheck className="h-3 w-3" /> Confirmed
                                     </span>
                                   )}
                                   {effectiveStatus === 'optimal' && (
@@ -1112,7 +1134,11 @@ export function App() {
                     onSimulateVerify={handleSimulateVerify}
                     onReopen={handleReopen}
                     devonRatePct={previewDevonRatePct}
+                    appliedDevonRatePct={approvedDevonRatePct}
                     onDevonRateChange={setPreviewDevonRatePct}
+                    onResetDevonPreview={() =>
+                      setPreviewDevonRatePct(approvedDevonRatePct ?? 6.0)
+                    }
                   />
                 ))}
               </div>
@@ -1191,6 +1217,50 @@ export function App() {
           </div>
         </div>
       </footer>
+
+      {/* Mobile Sticky Bottom Approve / Dismiss Bar for Active Pending Alert */}
+      {stickyMobileAlert && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-lg backdrop-blur-md md:hidden">
+          <div className="mx-auto flex max-w-lg items-center justify-between gap-2">
+            <div className="min-w-0">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-teal-800">
+                {stickyMobileAlert.code} · Pending Decision
+              </div>
+              <div className="truncate text-xs font-semibold text-slate-900">
+                {stickyMobileAlert.title}
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  handleDismiss(
+                    stickyMobileAlert.id,
+                    `Dismissed ${stickyMobileAlert.code} via mobile review bar.`
+                  )
+                }
+                className="min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+              >
+                Dismiss
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  handleApprove(
+                    stickyMobileAlert.id,
+                    stickyMobileAlert.id === 'alert-401k-match'
+                      ? `Approved raising Devon's 2027 401(k) election to ${previewDevonRatePct.toFixed(1)}% via mobile bar.`
+                      : `Approved ${stickyMobileAlert.code} proposal via mobile bar.`
+                  )
+                }
+                className="min-h-[44px] rounded-lg bg-teal-700 px-3.5 text-xs font-semibold text-white shadow-xs hover:bg-teal-800"
+              >
+                Approve
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* CPA / CFP® Preparation Brief Modal */}
       <ProfessionalBriefModal

@@ -374,7 +374,7 @@ export const EtfLookthroughChart: React.FC<EtfLookthroughChartProps> = ({ compac
                     </div>
 
                     <div className="w-18 shrink-0 text-right tabular-nums">
-                      <div className="text-[11px] text-slate-400 line-through">
+                      <div className="text-xs text-slate-600 line-through">
                         {baseline.totalPct.toFixed(1)}%
                       </div>
                       <div

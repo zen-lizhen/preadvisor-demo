@@ -30,36 +30,36 @@
 input[type='range'].advisor-slider {
   -webkit-appearance: none;
   appearance: none;
-  height: 6px;
+  height: 8px;
   border-radius: 9999px;
-  background: #e2e8f0;
+  background: #cbd5e1;
   outline: none;
 }
 
 input[type='range'].advisor-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   border-radius: 9999px;
   background: #0f766e;
   border: 3px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
   cursor: pointer;
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
 input[type='range'].advisor-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.1);
+  transform: scale(1.08);
   background: #0d9488;
 }
 
 input[type='range'].advisor-slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   border-radius: 9999px;
   background: #0f766e;
   border: 3px solid #ffffff;
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
   cursor: pointer;
 }

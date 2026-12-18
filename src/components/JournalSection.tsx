@@ -16,7 +16,7 @@ interface JournalSectionProps {
 }
 
 export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
-  const [filter, setFilter] = useState<'all' | 'Approved' | 'Marked Done' | 'Verified' | 'Dismissed'>('all');
+  const [filter, setFilter] = useState<'all' | 'Approved' | 'Marked Done' | 'Confirmed' | 'Dismissed'>('all');
 
   const filtered =
     filter === 'all' ? entries : entries.filter((entry) => entry.decision === filter);
@@ -40,7 +40,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
         </div>
 
         <div className="flex flex-wrap gap-1.5">
-          {(['all', 'Approved', 'Marked Done', 'Verified', 'Dismissed'] as const).map((tab) => (
+          {(['all', 'Approved', 'Marked Done', 'Confirmed', 'Dismissed'] as const).map((tab) => (
             <button
               key={tab}
               type="button"
@@ -71,14 +71,14 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
             >
               <div className="flex items-start gap-3">
                 <div className="mt-0.5 shrink-0">
-                  {entry.decision === 'Verified' ? (
+                  {entry.decision === 'Confirmed' ? (
                     <ShieldCheck className="h-4.5 w-4.5 text-emerald-600" />
                   ) : entry.decision === 'Marked Done' ? (
                     <CheckCheck className="h-4.5 w-4.5 text-indigo-600" />
                   ) : entry.decision === 'Approved' ? (
                     <CheckCircle2 className="h-4.5 w-4.5 text-teal-600" />
                   ) : entry.decision === 'Dismissed' ? (
-                    <XCircle className="h-4.5 w-4.5 text-slate-400" />
+                    <XCircle className="h-4.5 w-4.5 text-slate-600" />
                   ) : (
                     <RotateCcw className="h-4.5 w-4.5 text-amber-600" />
                   )}
@@ -88,8 +88,8 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-semibold text-slate-900">{entry.title}</span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                        entry.decision === 'Verified'
+                      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                        entry.decision === 'Confirmed'
                           ? 'bg-emerald-100 text-emerald-800'
                           : entry.decision === 'Marked Done'
                           ? 'bg-indigo-100 text-indigo-800'
@@ -120,7 +120,7 @@ export const JournalSection: React.FC<JournalSectionProps> = ({ entries }) => {
 
               <div className="flex shrink-0 items-center gap-2 text-xs text-slate-500 sm:flex-col sm:items-end">
                 <span className="inline-flex items-center gap-1 rounded bg-white px-2 py-0.5 font-mono-code text-[11px] text-slate-600 ring-1 ring-slate-200">
-                  <GitCommitHorizontal className="h-3 w-3 text-slate-400" />
+                  <GitCommitHorizontal className="h-3 w-3 text-slate-600" />
                   {entry.recordRef}
                 </span>
                 <span className="tabular-nums">{entry.timestamp}</span>
