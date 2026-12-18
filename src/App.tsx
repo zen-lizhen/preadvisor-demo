@@ -196,10 +196,10 @@ export function App() {
 
   // Context-aware next button for mobile sticky bar
   const mobileNextAction = () => {
-    if (currentBeat === 0) return { label: 'Reply as Maya →', fn: () => handleAdvanceBeat(1) };
-    if (currentBeat === 1) return { label: 'Choose 6% Match →', fn: () => handleSelect401k('6pct') };
-    if (currentBeat === 2) return { label: 'Check Portfolio →', fn: () => handleAdvanceBeat(3) };
-    if (currentBeat === 3) return { label: 'Hold NVDA ($0 Tax) →', fn: () => handleSelectNvda('hold-nvda') };
+    if (currentBeat === 0) return { label: 'Reply as Maya', fn: () => handleAdvanceBeat(1) };
+    if (currentBeat === 1) return { label: 'Choose 6% Match', fn: () => handleSelect401k('6pct') };
+    if (currentBeat === 2) return { label: 'Check Portfolio', fn: () => handleAdvanceBeat(3) };
+    if (currentBeat === 3) return { label: 'Hold NVDA ($0 Tax)', fn: () => handleSelectNvda('hold-nvda') };
     if (currentBeat === 4) return { label: 'Approve & Brief', fn: handleApprovePlan };
     if (currentBeat === 5) return { label: '+2 Weeks (Jan 20)', fn: () => handleAdvanceBeat(6) };
     return { label: 'Replay Story', fn: handleReset };
